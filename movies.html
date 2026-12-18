@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>my-web · 영화 추천</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/w3-css/4.1.0/w3.min.css">
+    <script src="movies.js" defer></script>
+  </head>
+  <body class="w3-light-grey">
+    <header class="w3-container w3-teal w3-padding-16">
+      <h1>오늘의 영화 추천</h1>
+    </header>
+    <nav class="w3-bar w3-white w3-card" aria-label="주 메뉴">
+      <a class="w3-bar-item w3-button w3-mobile" href="index.html">홈</a>
+      <a class="w3-bar-item w3-button w3-mobile" href="about.html">내 정보</a>
+      <a class="w3-bar-item w3-button w3-mobile" href="guestbook.local.html">방명록</a>
+      <a class="w3-bar-item w3-button w3-mobile" href="taro.index.html">타로카드</a>
+      <a class="w3-bar-item w3-button w3-mobile w3-teal" href="movies.html" aria-current="page">영화 추천</a>
+    </nav>
+    <main class="w3-content w3-padding">
+      <section class="w3-container w3-card w3-white w3-margin-top">
+        <h2>어떤 영화를 볼까요?</h2>
+        <p>Wikidata에서 영화 정보를 불러와 장르에 맞는 작품을 추천합니다. API 키가 필요하지 않습니다.</p>
+        <p>
+          <label for="genre">장르</label>
+          <select class="w3-select w3-border" id="genre">
+            <option value="all">장르 상관없이</option>
+            <option value="drama">드라마</option>
+            <option value="comedy">코미디</option>
+            <option value="scifi">SF</option>
+            <option value="animation">애니메이션</option>
+            <option value="adventure">모험</option>
+          </select>
+        </p>
+        <p>
+          <button class="w3-button w3-teal" id="recommend-button" type="button">영화 추천받기</button>
+        </p>
+        <p id="status" role="status" aria-live="polite">장르를 고르고 버튼을 눌러 보세요.</p>
+      </section>
+      <section class="w3-container w3-card w3-white w3-margin-top" id="recommendation" aria-live="polite" hidden>
+        <h2 id="movie-title"></h2>
+        <p id="movie-genre"></p>
+        <p id="movie-year"></p>
+        <img id="movie-poster" class="w3-image" width="220" alt="" hidden>
+        <p id="movie-description"></p>
+        <p><a id="movie-link" target="_blank" rel="noopener noreferrer" hidden>IMDb에서 자세히 보기</a></p>
+      </section>
+      <p class="w3-small w3-text-grey">
+        데이터 제공:
+        <a href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer">Wikidata</a>.
+        공개 데이터의 장르·설명을 바탕으로 추천하며, 최신 개봉작이나 인기 순위는 아닙니다.
+      </p>
+    </main>
+    <footer class="w3-container w3-center w3-padding-16">
+      <p>수업용 연습 페이지 · 2023000</p>
+    </footer>
+  </body>
+</html>

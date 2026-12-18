@@ -1,4 +1,4 @@
-const name = '202358019';
+const name = '2023000';
 const hour = new Date().getHours();
 const greeting = document.querySelector('#greeting');
 const countBox = document.querySelector('#count');
